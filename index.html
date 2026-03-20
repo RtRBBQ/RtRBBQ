@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .clock { margin: 20px; font-size: 2em; }
+    </style>
+</head>
+<body>
+    <h1>Digital Clock</h1>
+    <div class="clock" id="clock"></div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const utc = now.toUTCString();
+
+            // Define time zones
+            const timeZones = {
+                "UTC": utc,
+                "GMT": now.toLocaleString('en-GB', {timeZone: 'GMT'}),
+                "EST": now.toLocaleString('en-US', {timeZone: 'America/New_York'}),
+                "CST": now.toLocaleString('en-US', {timeZone: 'America/Chicago'}),
+                "PST": now.toLocaleString('en-US', {timeZone: 'America/Los_Angeles'})
+            };
+
+            let clockDisplay = '';
+            for (const [zone, time] of Object.entries(timeZones)) {
+                clockDisplay += `<div>${zone}: ${time}</div>`;
+            }
+
+            document.getElementById('clock').innerHTML = clockDisplay;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock(); // initial call to display immediately
+    </script>
+</body>
+</html>
